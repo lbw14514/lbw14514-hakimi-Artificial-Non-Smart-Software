@@ -1,0 +1,15 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 编译
+        run: g++ -std=c++17 -Wall -Wextra -Werror -o hakimi hakimi.cpp
+      - name: 冒烟测试
+        run: bash tests/smoke.sh ./hakimi
