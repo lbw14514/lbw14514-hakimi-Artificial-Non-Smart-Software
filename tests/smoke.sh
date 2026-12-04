@@ -16,6 +16,7 @@ rc=$?
 echo "$out" | tr -d '\r' | grep -q '114519' || fail "加法用例输出缺少 114519"
 
 # 复读机用例 输入 hello 应原样回显
+# 回显紧跟在提示符 "> " 之后 输出同一行是 "> hello" 所以断言带提示符前缀
 out=$(printf '1\n2\nhello\nq\n3\n' | timeout 10 "$exe" 2>&1)
 rc=$?
 [ "$rc" -eq 0 ] || fail "复读机用例退出码 $rc"

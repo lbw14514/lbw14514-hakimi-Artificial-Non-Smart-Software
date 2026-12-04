@@ -19,3 +19,7 @@
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# 构建目录与产物
+build/
+/hakimi
